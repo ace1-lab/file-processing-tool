@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Welcome to the File Processing Tool</h2>
+<p>
+    This tool allows you to upload files, extract text, count words,
+    normalize case, and download processed results.
+</p>
+
+<form action="{{ url_for('main.upload') }}" method="POST" enctype="multipart/form-data">
+    <div style="margin: 20px 0;">
+        <label for="file" style="display: block; margin-bottom: 10px; font-weight: bold;">Select a file to upload:</label>
+        <input type="file" id="file" name="file" accept=".txt,.pdf,.md,.csv" required style="padding: 5px;">
+    </div>
+    <button type="submit" class="btn">Upload File</button>
+</form>
+
+<a class="btn" href="{{ url_for('main.files') }}" style="margin-top: 10px; display: inline-block;">View All Files</a>
+
+{% endblock %}
